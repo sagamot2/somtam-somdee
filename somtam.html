@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ส้มตำสมดี อร่อยดี</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="somtam.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>               
+<body>
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <span class="logo-emoji">🌶️</span>
+                <div>
+                    <h1>ส้มตำสมดี</h1>
+                    <p>อร่อยดี นัวทุกจาน สั่งเลย!</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <div class="category-nav">
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="showTab('lao', event)">🍲 เหลา</button>
+                <button class="tab-btn" onclick="showTab('tum', event)">🌶️ ตำ</button>
+                <button class="tab-btn" onclick="showTab('season', event)">🥭 ตามฤดูกาล</button>
+                <button class="tab-btn" onclick="showTab('topping', event)">🥚 ท็อปปิ้ง</button>
+            </div>
+        </div>
+
+        <div class="random-section" style="text-align: center; margin-bottom: 25px;">
+            <button class="random-btn" onclick="randomMenu()">
+                <span style="font-size: 1.4rem;">🎲</span> คิดไม่ออก? สุ่มเมนูเลย!
+            </button>
+        </div>
+
+        <div class="menu-wrapper">
+            <div id="lao" class="menu-section active"></div>
+            <div id="tum" class="menu-section"></div>
+            <div id="season" class="menu-section"></div>
+            <div id="topping" class="menu-section"></div>
+        </div>
+
+        <div class="checkout-card" id="cartSection">
+            <div class="cart-header">
+                <h2>🛒 ตะกร้าของคุณ</h2>
+                <span id="cartCount" class="badge">0</span>
+            </div>
+            
+            <div id="orderSummary" class="cart-items-container">
+                <div class="empty-state">
+                    <span class="empty-icon">🍽️</span>
+                    <p>ยังไม่มีอาหารในตะกร้า</p>
+                </div>
+            </div>
+            
+            <div class="total-section">
+                <span>ยอดรวมทั้งสิ้น</span>
+                <h3><span id="totalPrice">0.00</span> ฿</h3>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="input-group">
+                <label>ชื่อลูกค้า <span class="required">*</span></label>
+                <input type="text" id="customerName" placeholder="ระบุชื่อของคุณ" required>
+            </div>
+            <div class="input-group">
+                <label>รายละเอียดเพิ่มเติม <span class="required" style="font-size:0.9rem;">(กลับบ้านหรือทานที่ร้าน)</span></label>
+                <input type="text" id="orderNote" placeholder="เช่น ไม่ใส่ผงชูรส, เผ็ดน้อยมาก">
+            </div>
+
+            <label class="section-label">วิธีชำระเงิน</label>
+            <div class="payment-methods">
+                <div class="pay-card active" data-method="เงินสด" onclick="selectPayment(this)">
+                    <span class="pay-icon">💵</span>
+                    <span class="pay-text">เงินสด</span>
+                </div>
+                <div class="pay-card" data-method="พร้อมเพย์" onclick="selectPayment(this)">
+                    <span class="pay-icon">📱</span>
+                    <span class="pay-text">พร้อมเพย์</span>
+                </div>
+            </div>
+
+            <div id="promptpaySection" class="promptpay-section">
+                <div class="qr-box">
+                    <img id="promptpayQR" src="" alt="QR Code">
+                </div>
+                <p class="scan-text">สแกนเพื่อชำระเงิน</p>
+                <label for="slipUpload" class="upload-btn">
+                    <span>📸</span> อัปโหลดสลิป
+                </label>
+                <input type="file" id="slipUpload" accept="image/*" style="display: none;" onchange="handleSlipUpload(event)">
+                <div id="slipName" class="slip-name-display"></div>
+            </div>
+
+            <button id="checkoutBtn" class="checkout-btn" onclick="sendOrder()" disabled>
+                ยืนยันคำสั่งซื้อ
+            </button>
+            
+            <div id="trackerSection" class="tracker-box" style="display: none;">
+                <div class="tracker-header">
+                    <h3>สถานะออเดอร์</h3>
+                    <div class="queue-badge">คิวที่ <span id="trackQueueNumber">-</span></div>
+                </div>
+                <div class="tracker-progress">
+                    <div id="trackStatus" class="status-pill status-waiting">⏳ รอทำ</div>
+                </div>
+                <p class="tracker-note">ระบบจะแจ้งเตือนเมื่ออาหารเสร็จ</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="queuePopup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <div class="confetti">🎉</div>
+            <h2>สั่งอาหารสำเร็จ!</h2>
+            <p>กรุณาจำหมายเลขคิวของคุณ</p>
+            <div id="popupQueueNumber" class="queue-number">0</div>
+            <button class="primary-btn" onclick="closeQueuePopup()">ตกลง, รับทราบ</button>
+        </div>
+    </div>
+
+    <div id="readyPopup" class="popup-overlay-ready" style="display: none;">
+        <div class="popup-content">
+            <div class="ready-icon">🛎️✨</div>
+            <h2>อาหารพร้อมเสิร์ฟ!</h2>
+            <p>มารับอาหารของคุณได้เลยครับ</p>
+            <div id="readyPopupQueueNumber" class="queue-number-ready">0</div>
+            <button class="success-btn" onclick="closeReadyPopup()">ตกลง, รับทราบ</button>
+        </div>
+    </div>
+
+    <script src="somtam.js"></script>
+</body>
+</html>
