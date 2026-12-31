@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ส้มตำสมดี อร่อยดี</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="somtam.css?v=20261125-menu-reference-1">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>               
+<body>
+    <div class="food-decor" aria-hidden="true">
+        <span class="decor-chili">🌶️</span>
+        <span class="decor-lemon">🍋</span>
+        <span class="decor-mango">🥭</span>
+        <span class="decor-greens">🥬</span>
+    </div>
+    <div class="brand-watermark" aria-hidden="true">ส้มตำสมดี<br><span>อร่อยดี</span></div>
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <img class="logo-emoji" src="https://media0.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3M3o5ODJ6Y3BnaHRuY3FsOWF4dTh5b25mdTk3NWthcGd3Y2lsaXo1OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3fNmJ20ErpkjK/200.webp" alt="โลโก้ส้มตำสมดี">
+                <div>
+                    <h1>ส้มตำสมดี</h1>
+                    <p>ตำสดทุกจาน สั่งล่วงหน้า มารับได้เลย</p>
+                </div>
+            </div>
+        </div>
+        <a class="review-nav-button" href="reviews.html" aria-label="ไปหน้ารีวิวร้าน">⭐ <span>รีวิวร้าน</span></a>
+    </header>
+
+    <main class="app-container">
+        <div class="hello">
+            <h2 class="menu-heading">วันนี้กินอะไรดี?</h2>
+            <p class="ordering-hint">เลือกเมนูที่ชอบ แตะ + เพื่อเพิ่มลงตะกร้า แล้วกดดูตะกร้าเพื่อยืนยันออเดอร์</p>
+        </div>
+        <p id="storeStatusNotice" class="stock-notice" role="status" hidden></p>
+        <div id="trackerSection" class="tracker-box" style="display: none;">
+            <div class="tracker-header">
+                <h3>สถานะออเดอร์</h3>
+                <div class="queue-badge">คิวที่ <span id="trackQueueNumber">-</span></div>
+            </div>
+            <div class="tracker-progress">
+                <div id="trackStatus" class="status-pill status-waiting">⏳ รอทำ</div>
+            </div>
+            <p id="trackQueueAhead" class="tracker-note">ระบบจัดคิวอัตโนมัติ</p>
+        </div>
+        <div class="category-nav" aria-label="หมวดหมู่อาหาร">
+            <div class="category-tabs" role="group" aria-label="หมวดหมู่อาหาร">
+                <button type="button" class="tab-btn active" aria-pressed="true" onclick="showTab('lao', event)">🍲 เหลา</button>
+                <button type="button" class="tab-btn" aria-pressed="false" onclick="showTab('tum', event)">🌶️ ตำ</button>
+                <button type="button" class="tab-btn" aria-pressed="false" onclick="showTab('season', event)">🥭 ตามฤดูกาล</button>
+                <button type="button" class="tab-btn" aria-pressed="false" onclick="showTab('topping', event)">🥚 ท็อปปิ้ง</button>
+            </div>
+        </div>
+
+        <div class="menu-tools">
+            <div class="menu-search">
+                <label for="menuSearch">ค้นหาเมนูในหมวดที่เลือก</label>
+                <input id="menuSearch" type="search" placeholder="พิมพ์ชื่อเมนู เช่น ตำไทย" autocomplete="off">
+            </div>
+            <div class="random-section">
+                <button id="randomMenuButton" class="random-btn" onclick="randomMenu()" disabled><span>🎲</span> สุ่มเมนู</button>
+            </div>
+        </div>
+
+        <p id="menuAvailabilityNotice" class="stock-notice" role="status" hidden></p>
+        <div class="menu-wrapper">
+            <div id="lao" class="menu-section active" role="tabpanel"></div>
+            <div id="tum" class="menu-section" role="tabpanel" hidden></div>
+            <div id="season" class="menu-section" role="tabpanel" hidden></div>
+            <div id="topping" class="menu-section" role="tabpanel" hidden></div>
+        </div>
+
+        <button id="cartScrim" class="cart-scrim" type="button" aria-label="ปิดตะกร้า" hidden></button>
+        <div class="checkout-card" id="cartSection" role="dialog" aria-modal="true" aria-labelledby="cartHeading">
+            <div class="cart-header">
+                <h2 id="cartHeading">🛒 ตะกร้าของคุณ</h2>
+                <span id="cartCount" class="badge" aria-live="polite">0</span>
+                <button id="closeCartButton" class="close-cart" type="button" aria-label="ปิดตะกร้า">✕</button>
+            </div>
+            
+            <div id="orderSummary" class="cart-items-container">
+                <div class="empty-state">
+                    <span class="empty-icon">🍽️</span>
+                    <p>ยังไม่มีอาหารในตะกร้า</p>
+                </div>
+            </div>
+            
+            <div class="total-section">
+                <span>ยอดรวม</span>
+                <h3>฿<span id="totalPrice">0</span></h3>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="input-group">
+                <label for="customerName">ชื่อสำหรับเรียกคิว <span class="required">*</span></label>
+                <input type="text" id="customerName" placeholder="เช่น คุณสมดี" maxlength="60" autocomplete="name" required>
+            </div>
+            <div class="input-group">
+                <label id="flavorChoiceLabel">รสชาติ <span class="optional">(ไม่เลือกก็ได้)</span></label>
+                <input id="flavorChoice" type="hidden" value="">
+                <div class="choice-pills flavor-pills" data-choice-set="flavorChoice" role="group" aria-labelledby="flavorChoiceLabel">
+                    <button type="button" data-choice-value="ไทย หวานเปรี้ยว" aria-pressed="false">ไทย หวานเปรี้ยว</button>
+                    <button type="button" data-choice-value="ลาว มั่วปลาร้า" aria-pressed="false">ลาว มั่วปลาร้า</button>
+                    <button type="button" data-choice-value="ไม่ใส่น้ำตาล" aria-pressed="false">ไม่ใส่น้ำตาล</button>
+                </div>
+            </div>
+            <div class="input-group">
+                <label id="spiceChoiceLabel">ความเผ็ด <span class="required">*</span></label>
+                <input id="spiceChoice" type="hidden" value="">
+                <div class="choice-pills spice-pills" data-choice-set="spiceChoice" role="group" aria-labelledby="spiceChoiceLabel">
+                    <button type="button" data-choice-value="ไม่เผ็ด" aria-pressed="false"><span>😳</span>ไม่เผ็ด</button>
+                    <button type="button" data-choice-value="เผ็ดน้อย" aria-pressed="false"><span>🌶️</span>น้อย</button>
+                    <button type="button" data-choice-value="เผ็ดกลาง" aria-pressed="false"><span>🌶️🌶️</span>กลาง</button>
+                    <button type="button" data-choice-value="เผ็ด" aria-pressed="false"><span>🌶️🌶️🌶️</span>เผ็ด</button>
+                    <button type="button" data-choice-value="เผ็ดมาก" aria-pressed="false"><span>🌶️🌶️🌶️🌶️</span>เผ็ดมาก</button>
+                    <button type="button" data-choice-value="ไม่พริก" aria-pressed="false"><span>🚫</span>ไม่พริก</button>
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="orderNote">หมายเหตุเพิ่มเติม <span class="optional">(ไม่บังคับ)</span></label>
+                <input type="text" id="orderNote" placeholder="เช่น ไม่ใส่ผงชูรส" maxlength="250">
+            </div>
+
+            <div class="input-group">
+                <span class="section-label">วิธีชำระเงิน</span>
+                <div class="payment-methods">
+                    <button type="button" class="pay-card active" data-method="เงินสด" onclick="selectPayment(this)">
+                        <span class="pay-icon">💵</span>
+                        <span class="pay-text">เงินสด</span>
+                    </button>
+                    <button type="button" class="pay-card" data-method="โอนหน้าร้าน" onclick="selectPayment(this)">
+                        <span class="pay-icon">🏪</span>
+                        <span class="pay-text">โอนหน้าร้าน</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="checkoutBtn" class="checkout-btn" type="button" onclick="sendOrder()" disabled>
+                ยืนยันคำสั่งซื้อ
+            </button>
+            
+        </div>
+
+    </main>
+
+    <button id="mobileCartButton" class="mobile-cart-button" type="button" onclick="scrollToCart()" hidden>
+        <span id="mobileCartLabel">🛒 ดูตะกร้า</span>
+        <strong class="floating-cart-total"><span id="mobileCartCount">0</span> รายการ · <span id="mobileCartTotal">0.00</span> ฿</strong>
+    </button>
+
+    <div id="queuePopup" class="popup-overlay" style="display: none;">
+        <div class="receipt-card" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+            <button id="closeQueuePopupButton" class="popup-close-button" type="button" aria-label="ปิดหน้ารับออเดอร์">✕</button>
+            <div class="receipt-confetti">🎉</div>
+            <h2 id="receiptTitle">รับออเดอร์แล้ว</h2>
+            <p class="receipt-customer">คิวของ <strong id="receiptCustomer"></strong></p>
+            <div id="popupQueueNumber" class="receipt-queue-number">0</div>
+            <p id="receiptStatusMessage" class="receipt-status-message" role="status"></p>
+            <div id="receiptStage" class="order-stage" aria-label="สถานะออเดอร์">
+                <span class="order-stage-step active"><b>1</b><em>รับออเดอร์</em></span>
+                <span class="order-stage-step"><b>2</b><em>กำลังทำ</em></span>
+                <span class="order-stage-step"><b>3</b><em>พร้อมรับ</em></span>
+            </div>
+            <p id="receiptQueueAhead" class="receipt-status-message">ระบบกำลังจัดคิวอัตโนมัติ</p>
+            <p id="receiptPayment" class="receipt-payment"></p>
+            <div class="receipt-summary">
+                <div id="receiptItems" class="receipt-items"></div>
+                <div class="receipt-row"><span>ความเผ็ด</span><strong id="receiptSpice"></strong></div>
+                <div class="receipt-row"><span>รสชาติ</span><strong id="receiptFlavor"></strong></div>
+                <div id="receiptNoteRow" class="receipt-row" hidden><span>หมายเหตุ</span><strong id="receiptNote"></strong></div>
+                <div class="receipt-row receipt-total"><span>รวม</span><strong id="receiptTotal"></strong></div>
+            </div>
+            <button id="copyOrderButton" class="receipt-copy" type="button">คัดลอกออเดอร์</button>
+            <button id="againOrderButton" class="receipt-again" type="button">สั่งเพิ่ม</button>
+            <p id="copyOrderMessage" class="copy-order-message" role="status"></p>
+        </div>
+    </div>
+
+    <div id="readyPopup" class="popup-overlay-ready" style="display: none;">
+        <div class="popup-content">
+            <button id="closeReadyPopupButton" class="popup-close-button popup-close-ready" type="button" aria-label="ปิดหน้าพร้อมเสิร์ฟ">✕</button>
+            <div class="ready-icon">🛎️✨</div>
+            <h2>อาหารพร้อมเสิร์ฟ!</h2>
+            <p>มารับอาหารของคุณได้เลยครับ</p>
+            <div id="readyPopupQueueNumber" class="queue-number-ready">0</div>
+            <a class="ready-review-link" href="reviews.html">⭐ หลังรับอาหารแล้ว ให้คะแนนและรีวิวร้าน</a>
+            <button class="success-btn" onclick="closeReadyPopup()">ตกลง, รับทราบ</button>
+        </div>
+    </div>
+
+    <script src="menu-data.js?v=2"></script>
+    <script src="somtam.js?v=20261129-auto-queue-1"></script>
+</body>
+</html>
+
+
+

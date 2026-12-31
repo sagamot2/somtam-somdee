@@ -1,0 +1,283 @@
+{
+  "rules": {
+    "menuAvailability": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'"
+    },
+    "orders": {
+      ".read": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'",
+      "$orderId": {
+        ".write": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'",
+        ".validate": "data.exists() || newData.hasChildren([\"orderNumber\",\"name\",\"items\",\"total\",\"paymentMethod\",\"note\",\"status\",\"timestamp\"])",
+        "orderNumber": {
+          ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 9999)"
+        },
+        "name": {
+          ".validate": "data.exists() || (newData.isString() && newData.val().length >= 1 && newData.val().length <= 60)"
+        },
+        "items": {
+          ".validate": "data.exists() || newData.hasChildren()",
+          "e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b8942be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b894": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b980e0b8abe0b8a5e0b8b2e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872fe0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b980e0b8abe0b8a5e0b8b2e0b881e0b8b8e0b989e0b887e0b8aae0b8942fe0b881e0b8b8e0b989e0b887e0b8aae0b8b8e0b881": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b980e0b8abe0b8a5e0b8b2e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872be0b881e0b8b8e0b989e0b887e0b8aae0b894": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872be0b881e0b8b8e0b989e0b887e0b8aae0b894": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b894": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b881e0b8b8e0b989e0b887e0b8aae0b8942be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b2e0b8aae0b894": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b881e0b8b8e0b989e0b887e0b8aae0b8942fe0b881e0b8b8e0b989e0b887e0b8aae0b8b8e0b881": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b897e0b8b0e0b980e0b8a5e0b899e0b989e0b8ade0b8a2": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b89be0b8b9e0b89be0b8a5e0b8b2e0b8a3e0b989e0b8b2": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b8a5e0b8b2e0b8a7": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b984e0b897e0b8a2": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b982e0b884e0b8a3e0b8b2e0b88a": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b981e0b895e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b896e0b8b1e0b988e0b8a7e0b89de0b8b1e0b881e0b8a2e0b8b2e0b8a7": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b89be0b988e0b8b2": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b8a1e0b8b1e0b988e0b8a7": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b980e0b8aae0b989e0b899e0b981e0b881e0b989e0b8a7": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b89be0b988e0b8b2e0b980e0b8aae0b989e0b899e0b981e0b881e0b989e0b8a72fe0b882e0b899e0b8a1e0b888e0b8b5e0b899": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b88be0b8b1e0b988e0b8a7e0b882e0b899e0b8a1e0b888e0b8b5e0b899": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b89ce0b8a5e0b984e0b8a1e0b989": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b882e0b989e0b8b2e0b8a7e0b982e0b89ee0b894": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b8a1e0b8b0e0b8a1e0b988e0b8a7e0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b8aae0b989e0b8a1e0b982e0b8ad": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b895e0b8b3e0b881e0b8a3e0b8b0e0b897e0b989e0b8ade0b899": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b984e0b882e0b988e0b980e0b884e0b987e0b8a1": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b984e0b882e0b988e0b980e0b8a2e0b8b5e0b988e0b8a2e0b8a7e0b8a1e0b989e0b8b2": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b8abe0b8a1e0b8b9e0b8a2e0b8ad": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b8abe0b8ade0b8a2e0b894e0b8ade0b887": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "e0b882e0b899e0b8a1e0b888e0b8b5e0b899": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          },
+          "$other": {
+            ".validate": "data.exists()"
+          }
+        },
+        "total": {
+          ".validate": "data.exists() || (newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000 && newData.val() === (((newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b8942be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val() == null ? 0 : newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b8942be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val()) * 180) + ((newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b894').val() == null ? 0 : newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b894').val()) * 160) + ((newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val() == null ? 0 : newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val()) * 170) + ((newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887').val() == null ? 0 : newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887').val()) * 160) + ((newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872fe0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887').val() == null ? 0 : newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872fe0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887').val()) * 110) + ((newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b881e0b8b8e0b989e0b887e0b8aae0b8942fe0b881e0b8b8e0b989e0b887e0b8aae0b8b8e0b881').val() == null ? 0 : newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b881e0b8b8e0b989e0b887e0b8aae0b8942fe0b881e0b8b8e0b989e0b887e0b8aae0b8b8e0b881').val()) * 100) + ((newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872be0b881e0b8b8e0b989e0b887e0b8aae0b894').val() == null ? 0 : newData.parent().child('items/e0b980e0b8abe0b8a5e0b8b2e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872be0b881e0b8b8e0b989e0b887e0b8aae0b894').val()) * 130) + ((newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872be0b881e0b8b8e0b989e0b887e0b8aae0b894').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b8872be0b881e0b8b8e0b989e0b887e0b8aae0b894').val()) * 160) + ((newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val()) * 140) + ((newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b894').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b22be0b881e0b8b8e0b989e0b887e0b8aae0b894').val()) * 130) + ((newData.parent().child('items/e0b895e0b8b3e0b881e0b8b8e0b989e0b887e0b8aae0b8942be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b881e0b8b8e0b989e0b887e0b8aae0b8942be0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val()) * 100) + ((newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b2e0b8aae0b894').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b8a1e0b989e0b8b2e0b8aae0b894').val()) * 90) + ((newData.parent().child('items/e0b895e0b8b3e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b8abe0b8ade0b8a2e0b981e0b884e0b8a3e0b887').val()) * 80) + ((newData.parent().child('items/e0b895e0b8b3e0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b8abe0b8ade0b8a2e0b982e0b882e0b988e0b887').val()) * 60) + ((newData.parent().child('items/e0b895e0b8b3e0b881e0b8b8e0b989e0b887e0b8aae0b8942fe0b881e0b8b8e0b989e0b887e0b8aae0b8b8e0b881').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b881e0b8b8e0b989e0b887e0b8aae0b8942fe0b881e0b8b8e0b989e0b887e0b8aae0b8b8e0b881').val()) * 70) + ((newData.parent().child('items/e0b895e0b8b3e0b897e0b8b0e0b980e0b8a5e0b899e0b989e0b8ade0b8a2').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b897e0b8b0e0b980e0b8a5e0b899e0b989e0b8ade0b8a2').val()) * 60) + ((newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b89be0b8a5e0b8b2e0b8a3e0b989e0b8b2').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b89be0b8b9e0b89be0b8a5e0b8b2e0b8a3e0b989e0b8b2').val()) * 40) + ((newData.parent().child('items/e0b895e0b8b3e0b8a5e0b8b2e0b8a7').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b8a5e0b8b2e0b8a7').val()) * 40) + ((newData.parent().child('items/e0b895e0b8b3e0b984e0b897e0b8a2').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b984e0b897e0b8a2').val()) * 40) + ((newData.parent().child('items/e0b895e0b8b3e0b982e0b884e0b8a3e0b8b2e0b88a').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b982e0b884e0b8a3e0b8b2e0b88a').val()) * 40) + ((newData.parent().child('items/e0b895e0b8b3e0b981e0b895e0b887').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b981e0b895e0b887').val()) * 40) + ((newData.parent().child('items/e0b895e0b8b3e0b896e0b8b1e0b988e0b8a7e0b89de0b8b1e0b881e0b8a2e0b8b2e0b8a7').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b896e0b8b1e0b988e0b8a7e0b89de0b8b1e0b881e0b8a2e0b8b2e0b8a7').val()) * 50) + ((newData.parent().child('items/e0b895e0b8b3e0b89be0b988e0b8b2').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b89be0b988e0b8b2').val()) * 50) + ((newData.parent().child('items/e0b895e0b8b3e0b8a1e0b8b1e0b988e0b8a7').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b8a1e0b8b1e0b988e0b8a7').val()) * 50) + ((newData.parent().child('items/e0b895e0b8b3e0b980e0b8aae0b989e0b899e0b981e0b881e0b989e0b8a7').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b980e0b8aae0b989e0b899e0b981e0b881e0b989e0b8a7').val()) * 50) + ((newData.parent().child('items/e0b895e0b8b3e0b89be0b988e0b8b2e0b980e0b8aae0b989e0b899e0b981e0b881e0b989e0b8a72fe0b882e0b899e0b8a1e0b888e0b8b5e0b899').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b89be0b988e0b8b2e0b980e0b8aae0b989e0b899e0b981e0b881e0b989e0b8a72fe0b882e0b899e0b8a1e0b888e0b8b5e0b899').val()) * 55) + ((newData.parent().child('items/e0b895e0b8b3e0b88be0b8b1e0b988e0b8a7e0b882e0b899e0b8a1e0b888e0b8b5e0b899').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b88be0b8b1e0b988e0b8a7e0b882e0b899e0b8a1e0b888e0b8b5e0b899').val()) * 45) + ((newData.parent().child('items/e0b895e0b8b3e0b89ce0b8a5e0b984e0b8a1e0b989').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b89ce0b8a5e0b984e0b8a1e0b989').val()) * 50) + ((newData.parent().child('items/e0b895e0b8b3e0b882e0b989e0b8b2e0b8a7e0b982e0b89ee0b894').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b882e0b989e0b8b2e0b8a7e0b982e0b89ee0b894').val()) * 50) + ((newData.parent().child('items/e0b895e0b8b3e0b8a1e0b8b0e0b8a1e0b988e0b8a7e0b887').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b8a1e0b8b0e0b8a1e0b988e0b8a7e0b887').val()) * 50) + ((newData.parent().child('items/e0b895e0b8b3e0b8aae0b989e0b8a1e0b982e0b8ad').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b8aae0b989e0b8a1e0b982e0b8ad').val()) * 50) + ((newData.parent().child('items/e0b895e0b8b3e0b881e0b8a3e0b8b0e0b897e0b989e0b8ade0b899').val() == null ? 0 : newData.parent().child('items/e0b895e0b8b3e0b881e0b8a3e0b8b0e0b897e0b989e0b8ade0b899').val()) * 60) + ((newData.parent().child('items/e0b984e0b882e0b988e0b980e0b884e0b987e0b8a1').val() == null ? 0 : newData.parent().child('items/e0b984e0b882e0b988e0b980e0b884e0b987e0b8a1').val()) * 12) + ((newData.parent().child('items/e0b984e0b882e0b988e0b980e0b8a2e0b8b5e0b988e0b8a2e0b8a7e0b8a1e0b989e0b8b2').val() == null ? 0 : newData.parent().child('items/e0b984e0b882e0b988e0b980e0b8a2e0b8b5e0b988e0b8a2e0b8a7e0b8a1e0b989e0b8b2').val()) * 12) + ((newData.parent().child('items/e0b8abe0b8a1e0b8b9e0b8a2e0b8ad').val() == null ? 0 : newData.parent().child('items/e0b8abe0b8a1e0b8b9e0b8a2e0b8ad').val()) * 10) + ((newData.parent().child('items/e0b8abe0b8ade0b8a2e0b894e0b8ade0b887').val() == null ? 0 : newData.parent().child('items/e0b8abe0b8ade0b8a2e0b894e0b8ade0b887').val()) * 20) + ((newData.parent().child('items/e0b882e0b899e0b8a1e0b888e0b8b5e0b899').val() == null ? 0 : newData.parent().child('items/e0b882e0b899e0b8a1e0b888e0b8b5e0b899').val()) * 5)))"
+        },
+        "paymentMethod": {
+          ".validate": "data.exists() || (newData.isString() && (newData.val() === 'เงินสด' || newData.val() === 'โอนหน้าร้าน'))"
+        },
+        "note": {
+          ".validate": "data.exists() || (newData.isString() && newData.val().length <= 350)"
+        },
+        "status": {
+          ".read": true,
+          ".validate": "data.exists() || (newData.isString() && newData.val() === 'รอทำ')"
+        },
+        "timestamp": {
+          ".validate": "data.exists() || (newData.isNumber() && newData.val() <= now && newData.val() >= now - 300000)"
+        },
+        "queueDate": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+        },
+        "$other": {
+          ".validate": "data.exists()"
+        }
+      }
+    },
+    "pendingOrders": {
+      ".read": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'",
+      "$requestId": {
+        ".read": true,
+        ".write": "(auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2') || (!data.exists() && auth == null && root.child('storeSettings/isAcceptingOrders').val() === true)",
+        ".validate": "data.exists() || newData.hasChildren(['name','items','total','paymentMethod','note','status','timestamp'])",
+        "name": {
+          ".validate": "data.exists() || (newData.isString() && newData.val().length >= 1 && newData.val().length <= 60)"
+        },
+        "items": {
+          ".validate": "data.exists() || newData.hasChildren()",
+          "$itemKey": {
+            ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 99)"
+          }
+        },
+        "total": {
+          ".validate": "data.exists() || (newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000)"
+        },
+        "paymentMethod": {
+          ".validate": "data.exists() || (newData.isString() && (newData.val() === 'เงินสด' || newData.val() === 'โอนหน้าร้าน'))"
+        },
+        "note": {
+          ".validate": "data.exists() || (newData.isString() && newData.val().length <= 350)"
+        },
+        "status": {
+          ".validate": "data.exists() || newData.val() === 'รอยืนยัน'"
+        },
+        "timestamp": {
+          ".validate": "data.exists() || (newData.isNumber() && newData.val() <= now && newData.val() >= now - 300000)"
+        },
+        "orderNumber": {
+          ".validate": "data.exists() || (newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 9999)"
+        },
+        "queueDate": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+        },
+        "$other": {
+          ".validate": "data.exists()"
+        }
+      }
+    },
+    "lastOrderNumber": {
+      ".read": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'",
+      ".write": false
+    },
+    "queueState": {
+      ".read": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'",
+      ".write": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'",
+      "lastOrderNumber": {
+        ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 9999"
+      },
+      "initializedDate": {
+        ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+      },
+      "lastResetDate": {
+        ".validate": "newData.isString() && (newData.val() === '' || newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/))"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "queueBoard": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'",
+      "$orderId": {
+        ".validate": "newData.hasChildren(['orderNumber','queueDate','status'])",
+        "orderNumber": {
+          ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 9999"
+        },
+        "queueDate": {
+          ".validate": "newData.isString() && newData.val().matches(/^\\d{4}-\\d{2}-\\d{2}$/)"
+        },
+        "status": {
+          ".validate": "newData.isString() && (newData.val() === 'รอทำ' || newData.val() === 'กำลังทำ')"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "storeSettings": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2'",
+      "isAcceptingOrders": {
+        ".validate": "newData.isBoolean()"
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "pickupSlots": {
+      ".read": false,
+      ".write": false
+    },
+    "orderTracking": {
+      ".read": false,
+      ".write": false
+    },
+    "reviews": {
+      ".read": true,
+      ".indexOn": [
+        "timestamp"
+      ],
+      "$reviewId": {
+        ".write": "(!data.exists() && auth == null && newData.hasChildren(['name','rating','comment','timestamp'])) || (auth != null && auth.uid === 'J7VBjsDwIBNw9NEJgwZQIhw5AXt2')",
+        ".validate": "newData.hasChildren(['name','rating','comment','timestamp'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "rating": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
+        },
+        "comment": {
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "timestamp": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

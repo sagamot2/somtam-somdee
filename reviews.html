@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffd36b">
+    <title>รีวิวร้าน | ส้มตำสมดี</title>
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="somtam.css?v=20261125-menu-reference-1">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+    <div class="food-decor" aria-hidden="true">
+        <span class="decor-chili">🌶️</span>
+        <span class="decor-lemon">🍋</span>
+        <span class="decor-mango">🥭</span>
+        <span class="decor-greens">🥬</span>
+    </div>
+    <div class="brand-watermark" aria-hidden="true">ส้มตำสมดี<br><span>อร่อยดี</span></div>
+    <header>
+        <div class="header-content">
+            <div class="brand">
+                <img class="logo-emoji" src="https://media0.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3M3o5ODJ6Y3BnaHRuY3FsOWF4dTh5b25mdTk3NWthcGd3Y2lsaXo1OSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3fNmJ20ErpkjK/200.webp" alt="โลโก้ส้มตำสมดี">
+                <div>
+                    <h1>ส้มตำสมดี</h1>
+                    <p>ตำสดทุกจาน สั่งล่วงหน้า มารับได้เลย</p>
+                </div>
+            </div>
+        </div>
+        <a class="review-nav-button" href="index.html" aria-label="กลับไปสั่งอาหาร">← <span>สั่งอาหาร</span></a>
+    </header>
+
+    <main class="app-container reviews-page-content">
+        <div class="hello">
+            <h2 class="menu-heading">เสียงจากลูกค้า</h2>
+            <p class="ordering-hint">แบ่งปันความประทับใจและให้คะแนนร้านส้มตำสมดี</p>
+        </div>
+        <section class="reviews-panel" aria-labelledby="reviewsHeading">
+            <div class="reviews-header">
+                <div>
+                    <p class="reviews-eyebrow">รีวิวจริงจากลูกค้า</p>
+                    <h2 id="reviewsHeading">ให้ดาวและรีวิวร้าน</h2>
+                    <p class="reviews-summary"><strong id="averageRating">—</strong> <span id="ratingStars" aria-label="คะแนนเฉลี่ย">☆☆☆☆☆</span> <span id="reviewCount">ยังไม่มีรีวิว</span></p>
+                </div>
+                <span class="reviews-live"><i></i> อัปเดตสด</span>
+            </div>
+            <form id="reviewForm" class="review-form">
+                <label for="reviewName">ชื่อ <span>(ไม่บังคับ)</span></label>
+                <input id="reviewName" type="text" maxlength="40" placeholder="เช่น คุณสมดี" autocomplete="name">
+                <fieldset class="rating-fieldset">
+                    <legend>ให้คะแนนร้าน</legend>
+                    <div id="ratingPicker" class="rating-picker" role="group" aria-label="เลือกคะแนน 1 ถึง 5 ดาว">
+                        <button type="button" data-rating="1" aria-label="1 ดาว" aria-pressed="false">☆</button>
+                        <button type="button" data-rating="2" aria-label="2 ดาว" aria-pressed="false">☆</button>
+                        <button type="button" data-rating="3" aria-label="3 ดาว" aria-pressed="false">☆</button>
+                        <button type="button" data-rating="4" aria-label="4 ดาว" aria-pressed="false">☆</button>
+                        <button type="button" data-rating="5" aria-label="5 ดาว" aria-pressed="false">☆</button>
+                    </div>
+                </fieldset>
+                <label for="reviewComment">รีวิว <span>(ไม่บังคับ)</span></label>
+                <textarea id="reviewComment" rows="3" maxlength="500" placeholder="อาหารอร่อย บริการดี หรือมีอะไรอยากบอกเรา..."></textarea>
+                <button id="submitReview" class="review-submit" type="submit" disabled>ส่งคะแนนและรีวิว</button>
+                <p id="reviewMessage" class="review-message" role="status"></p>
+            </form>
+            <div id="reviewsList" class="reviews-list" aria-live="polite"><p class="reviews-empty">กำลังโหลดรีวิว…</p></div>
+        </section>
+    </main>
+    <script src="reviews-page.js?v=1"></script>
+</body>
+</html>

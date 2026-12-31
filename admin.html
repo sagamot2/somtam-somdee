@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7f6">
+    <title>จัดการร้าน | ส้มตำสมดี</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css?v=20261129-auto-queue-1">
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="menu-data.js?v=2"></script>
+</head>
+<body>
+    <div id="loginView" class="login-shell">
+        <form id="loginForm" class="login-card">
+            <div class="brand-mark">🌶️</div>
+            <p class="eyebrow">SOMDEE · ADMIN</p>
+            <h1>เข้าสู่ระบบจัดการร้าน</h1>
+            <p class="muted">สำหรับเจ้าของร้านและพนักงานเท่านั้น</p>
+            <label for="email">อีเมล</label>
+            <input id="email" type="email" autocomplete="username" required>
+            <label for="password">รหัสผ่าน</label>
+            <input id="password" type="password" autocomplete="current-password" required>
+            <p id="loginError" class="error-message" role="alert" hidden></p>
+            <button class="button button-primary button-full" type="submit">เข้าสู่ระบบ</button>
+            <a class="back-link" href="/">กลับไปหน้าเมนูลูกค้า</a>
+        </form>
+    </div>
+
+    <div id="adminView" hidden>
+        <header class="topbar">
+            <a class="admin-brand" href="/admin.html"><span>🌶️</span><span>ส้มตำสมดี <small>จัดการร้าน</small></span></a>
+            <div class="topbar-actions"><span id="adminEmail" class="admin-email"></span><button id="themeToggleButton" class="button button-quiet theme-toggle" type="button" aria-label="เปลี่ยนเป็นธีมมืด" aria-pressed="false">🌙 มืด</button><button id="orderSoundToggleButton" class="button button-quiet order-sound-toggle" type="button" aria-label="ปิดเสียงแจ้งเตือนออเดอร์" aria-pressed="true">🔔 ปิดเสียง</button><button id="resetQueueButton" class="button button-reset" type="button">รีเซ็ตคิว</button><button id="logoutButton" class="button button-quiet" type="button">ออกจากระบบ</button></div>
+        </header>
+
+        <main class="dashboard">
+            <section class="welcome-row">
+            <div><p class="eyebrow">ภาพรวมร้าน</p><h1>สวัสดี วันนี้ขายดีไหม?</h1><p class="muted">ออเดอร์และสถานะเมนูอัปเดตอัตโนมัติ</p><p class="muted order-auto-note">เปิดหน้านี้ค้างไว้เพื่อจัดออเดอร์ใหม่เข้าคิวอัตโนมัติ หากลูกค้าสั่งผิดให้กด “ลบออเดอร์”</p><p class="muted queue-schedule-note">ระบบรีเซ็ตคิวเวลา 23:00 น. เมื่อมีหน้าแอดมินเปิดอยู่ และแชร์สถานะระหว่างทุกอุปกรณ์ หากปิดหน้าแอดมินช่วงนั้น จะรีเซ็ตเมื่อแอดมินกลับมา โดยเก็บประวัติออเดอร์และสถิติไว้</p></div>
+                <div class="store-control">
+                    <span class="live-pill"><i></i> เชื่อมต่อเรียลไทม์</span>
+                    <span id="storeStatusLabel" class="store-control-status" role="status">กำลังตรวจสอบสถานะร้าน…</span>
+                    <button id="storeToggleButton" class="button button-quiet" type="button" disabled>กำลังโหลด…</button>
+                </div>
+            </section>
+
+            <section class="stats-grid" aria-label="สรุปวันนี้">
+                <article class="stat-card stat-revenue"><span class="stat-icon">฿</span><div><p>ยอดออเดอร์วันนี้</p><strong id="todayRevenue">฿0</strong></div><small>รวมทุกออเดอร์วันนี้</small></article>
+                <article class="stat-card"><span class="stat-icon icon-orange">▤</span><div><p>ออเดอร์วันนี้</p><strong id="todayOrders">0</strong></div><small>รายการ</small></article>
+                <article class="stat-card"><span class="stat-icon icon-blue">◷</span><div><p>รอทำ</p><strong id="waitingOrders">0</strong></div><small>คิวที่ยังไม่เริ่มปรุง</small></article>
+            </section>
+
+            <section class="panel chart-panel">
+                <div class="section-heading"><div><p class="eyebrow">ORDERS · 7 DAYS</p><h2>ยอดขายย้อนหลัง 7 วัน</h2><p class="muted">สรุปยอดรวมของแต่ละวัน</p></div><div class="chart-heading-meta"><span id="weekRevenue" class="week-revenue">฿0</span><span class="chart-legend"><i></i> ยอดขาย (บาท)</span></div></div>
+                <div id="salesChart" class="chart-wrap" role="img" aria-label="กราฟยอดออเดอร์รายวัน 7 วัน"></div>
+            </section>
+
+            <section class="panel orders-panel">
+                <div class="section-heading section-heading-wrap"><div><p class="eyebrow">LIVE QUEUE</p><h2>ออเดอร์ล่าสุด</h2></div><div class="filter-pills" id="orderFilters"><button class="filter-pill active" data-filter="all" type="button">ทั้งหมด</button><button class="filter-pill" data-filter="รอยืนยัน" type="button">รอยืนยัน</button><button class="filter-pill" data-filter="รอทำ" type="button">รอทำ</button><button class="filter-pill" data-filter="กำลังทำ" type="button">กำลังทำ</button><button class="filter-pill" data-filter="ทำเสร็จแล้ว" type="button">เสร็จแล้ว</button></div></div>
+                <div id="ordersList" class="orders-list"><div class="empty-panel">กำลังโหลดออเดอร์…</div></div>
+            </section>
+
+            <section class="panel stock-panel">
+                <div class="section-heading section-heading-wrap"><div><p class="eyebrow">MENU AVAILABILITY</p><h2>จัดการเมนูหมด</h2><p class="muted">แตะปุ่มเมนูที่หมด เพื่อซ่อนจากหน้าลูกค้าทันที</p></div><span id="stockSummary" class="stock-summary">มีเมนูพร้อมขาย 0 รายการ</span></div>
+                <label class="stock-search-label" for="stockSearch">ค้นหาเมนู</label>
+                <input id="stockSearch" class="search-input" type="search" placeholder="พิมพ์ชื่อเมนูที่ต้องการ" autocomplete="off">
+                <div id="stockList" class="stock-list"></div>
+            </section>
+            <p id="connectionMessage" class="connection-message" role="status"></p>
+        </main>
+    </div>
+    <script src="admin.js?v=20261129-auto-queue-1"></script>
+</body>
+</html>
+
+
